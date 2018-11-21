@@ -1,1 +1,1 @@
-footer
+[Github仓库](https://github.com/dianping/cat) - [服务端部署](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet) - [客户端集成](https://github.com/onevcat/Kingfisher/wiki/FAQ)
