@@ -31,7 +31,7 @@ Type统计界面展示了一个Transaction的第一层分类的视图，可以�
 
 6. **单个Type指标图表** 点击show，查看Type所有name分钟级统计，如下图:
 ![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch1-report/transaction_chart1.png)
-![](https://github.com/dianping/cat/raw/master/cat-doc/![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch1-report/transaction_chart2.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch1-report/transaction_chart2.png)
 
 7. **指标说明** 显示的是小时粒度第一级分类（type）的次数、错误数、失败率等数据。
 8. **样本logview** L代表logview，为一个样例的调用链路。
