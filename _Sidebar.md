@@ -43,6 +43,5 @@
 
 ## 社区交流
 
-* [FAQ](faq)
 * [提交Issue](https://github.com/dianping/cat/issues/new)
 * [提交pull request](https://github.com/dianping/cat/compare)
