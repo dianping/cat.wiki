@@ -8,7 +8,7 @@ Problem记录整个项目在运行过程中出现的问题，包括一些异常�
 2. 与LOG框架集成，会捕获log日志中有异常堆栈的exception日志。
 
 ###报表介绍
-![](../../resources/ch1-report/problem.png)	
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch1-report/problem.png)	
 
 
 从上而下分析报表：
@@ -18,7 +18,7 @@ Problem记录整个项目在运行过程中出现的问题，包括一些异常�
 3. **项目选择** 输入项目名，查看项目数据；如果需要切换其他项目数据，输入项目名，回车即可。
 4. **IP选择** 可以选择一个具体IP，默认为All，代表整个集群。
 5. **所有错误汇总报表** 第一层分类（Type），代表错误类型，比如error、long-url等；第二级分类（称为<font color=#FF4500>Status</font>），对应具体的错误，比如一个异常类名等。
-6. **错误数分布** 点击type和status的show，分别展示type和status的分钟级错误数分布：	![](../../resources/ch1-report/problem_show.png)
+6. **错误数分布** 点击type和status的show，分别展示type和status的分钟级错误数分布：	![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch1-report/problem_show.png)
 7. **链路sample** 原始日志查看里一般会有出错的整个链路及错误堆栈，这里默认展示60条log。
 8. **自定义阈值** 对于较长耗时，也认为是problem错误，cat可以选择不同的耗时阈值。例如：接入cat-filter后，此处可以选择long-url不同的阈值，筛选不同的长URL。
-![](../../resources/ch1-report/problem_threshold.png)	
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch1-report/problem_threshold.png)	

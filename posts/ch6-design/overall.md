@@ -7,7 +7,7 @@
 - cat-home 作为用户提供给用户的展示的控制端。
 
 在实际开发和部署中，cat-consumer和cat-home是部署在一个jvm内部，每个CAT服务端都可以作为consumer也可以作为home，这样既能减少整个CAT层级结构，也可以增加整个系统稳定性。
-  ![image](../../resources/ch4-design/overall.png)
+  ![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch4-design/overall.png)
 
 上图是CAT目前多机房的整体结构图：
 

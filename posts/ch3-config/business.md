@@ -13,10 +13,10 @@
 #### 如何配置指标
 
 1. 进入CAT后台, 选择应用监控配置-业务监控配置, 输入项目名并回车，进入项目所属业务指标列表页面:
-![](../../resources/ch2-config/business_list.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch2-config/business_list.png)
 
 2. 编辑标题(标题用于图表展示和告警)，顺序，是否开启告警，以及是否为敏感数据（敏感数据只显示趋势图，不显示具体值）:
-![](../../resources/ch2-config/business_edit.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch2-config/business_edit.png)
 
 
 ### 业务标签配置

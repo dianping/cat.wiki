@@ -13,7 +13,7 @@ Business报表对应着业务指标，比如订单指标。与Transaction、Even
 
 ### 报表介绍
 
-![](../../resources/ch1-report/business.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch1-report/business.png)
 
 从上而下分析报表：
 

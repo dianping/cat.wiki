@@ -13,7 +13,7 @@
 
 CAT自带一个告警规则，便于对告警有一个宏观的了解。如果需要开启告警，请先参考下述"告警通用配置 - 告警服务器配置"，将服务器设置成告警服务器、发送服务器。
 
-![](../../resources/config/default_transaction_rule.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/config/default_transaction_rule.png)
 
 #### 规则解释：
 
@@ -35,19 +35,19 @@ CAT已对告警规则进行埋点，请参考Transaction报表，名为AlertXXX�
 
 ##### CAT告警自身的Event埋点
 
-![](../../resources/config/alert_transaction.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/config/alert_transaction.png)
 
 对于告警规则执行，请参考Event报表，名为Alert:XXX的Event。
 
-![](../../resources/config/alert_event.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/config/alert_event.png)
 
 点击Alert:Transaction这个Event，会看到以项目为粒度的Event报表。这里点击cat这一行的LogView，即可查看一个告警的具体执行情况。
 
-![](../../resources/config/alert_event_name.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/config/alert_event_name.png)
 
 如果LogView最后生成了AlertEntity，代表告警规则已经触发：
 
-![](../../resources/config/alert_entity.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/config/alert_entity.png)
 
 ##### 告警发送埋点
 
@@ -55,11 +55,11 @@ CAT已对告警规则进行埋点，请参考Transaction报表，名为AlertXXX�
 
 参考Problem报表，com.dianping.cat.alarm.spi.sender.AbstractSender$AlertSendException异常。该异常代表告警发送失败。
 
-![](../../resources/config/send_error.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/config/send_error.png)
 
 点击进入LogView，可以查看到发送的URL以及参数内容，两者以`---`拼接。请对URL及参数进行排查。
 
-![](../../resources/config/send_error_detail.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/config/send_error_detail.png)
 
 
 
@@ -194,7 +194,7 @@ CAT在生成告警后，调用告警发送中心的Http接口发送告警。CAT�
 - 监控最近分钟数。设定时间后（单位为分钟），当指标在设定的最近的时间长度内连续触发了监控规则，才会发出警报。比如最近分钟数为3，表明连续三分钟的数组都满足条件才告警。如果分钟数为1，表示最近的一分钟满足条件就告警
 - 规则与被监控指标的匹配。监控规则可以按照名称、正则表达式与监控的对象（指标）进行匹配
 - 监控规则模型如下图所示：
-![](../../resources/config/rule.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/config/rule.png)
 
 #### 告警时间
 
@@ -236,7 +236,7 @@ CAT在生成告警后，调用告警发送中心的Http接口发送告警。CAT�
 
 ##### 配置图示
 
-![](../../resources/config/transaction_alert.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/config/transaction_alert.png)
 	
 ##### 配置说明：
 
@@ -253,7 +253,7 @@ CAT在生成告警后，调用告警发送中心的Http接口发送告警。CAT�
 
 ##### 配置图示
 
-![](../../resources/config/event_alert.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/config/event_alert.png)
 	
 ##### 配置说明：
 
@@ -269,7 +269,7 @@ CAT在生成告警后，调用告警发送中心的Http接口发送告警。CAT�
 
 ##### 配置图示
 
-![](../../resources/config/heartbeat_alert.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/config/heartbeat_alert.png)
 	
 ##### 配置说明：
 
@@ -284,7 +284,7 @@ CAT在生成告警后，调用告警发送中心的Http接口发送告警。CAT�
 
 ##### 配置图示
 
-![](../../resources/config/problem_alert.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/config/problem_alert.png)
 	
 ##### 配置说明：
 
@@ -310,12 +310,12 @@ CAT在生成告警后，调用告警发送中心的Http接口发送告警。CAT�
 
 项目监控配置 -> 输入项目名并搜索 -> 具体指标列的"告警"按钮
 
-![](../../resources/config/business_alarm_list.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/config/business_alarm_list.png)
 
 
 ##### 配置图示
 
-![](../../resources/config/business_alarm_edit.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/config/business_alarm_edit.png)
 	
 ##### 配置说明：
 

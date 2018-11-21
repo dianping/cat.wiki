@@ -6,7 +6,7 @@
 
 服务端单机cat-consumer的整体架构如下：
 
-![image](../../resources/ch4-design/server01.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch4-design/server01.png)
 
 如上图，CAT服务端在整个实时处理中，基本上实现了全异步化处理。
 
@@ -17,7 +17,7 @@
 
 当某个报表处理器处理来不及时候，比如Transaction报表处理比较慢，可以通过配置支持开启多个Transaction处理线程，并发消费消息。
 
-![image](../../resources/ch4-design/server02.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch4-design/server02.png)
 
 ### 实时分析
 
@@ -37,13 +37,13 @@ CAT报表建模是使用自研的maven plugin自动生成的。所有报表是�
 
 #### 性能分析报表
 
-  ![image](../../resources/ch4-design/server03.png)
+  ![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch4-design/server03.png)
   
 #### 故障发现报表
 
 - 实时业务指标监控 ：核心业务都会定义自己的业务指标，这不需要太多，主要用于24小时值班监控，实时发现业务指标问题，图中一个是当前的实际值，一个是基准值，基准值是根据历史趋势计算的预测值。如下图就是当时出故障，直观看到支付业务出问题的故障。
  
-  ![image](../../resources/ch4-design/server04.png)
+  ![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch4-design/server04.png)
   
 - 系统报错大盘
 - 实时数据库大盘、服务大盘、缓存大盘等
@@ -75,7 +75,7 @@ CAT消息的MessageId格式ShopWeb-0a010680-375030-2，CAT消息一共分为四�
 
 整体存储结构如下图
   
- ![image](../../resources/ch4-design/server05.png)
+ ![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch4-design/server05.png)
  
 CAT数据文件分为两种，一类是index文件，一类是Data文件
 
