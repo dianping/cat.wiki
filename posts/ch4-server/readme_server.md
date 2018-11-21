@@ -111,6 +111,7 @@ CAT主要由以下组件组成：
     1. 此配置文件的作用是所有的客户端都需要一个地址指向CAT的服务端
     2. 此文件可以通过运维统一进行部署和维护，比如使用puppet等运维工具
     3. 不同环境这份文件不一样，比如区分prod环境以及test环境，在美团点评内部一共是2套环境的CAT，一份是生产环境，一份是测试环境
+    4. 注意：当路由错误，且该文件夹下存在client_cache.xml，请删除client_cache.xml，再重启服务
 
 - 本机模式
 
@@ -216,8 +217,10 @@ CAT主要由以下组件组成：
 
 - 本机模式
 
-    1.	将cat.war部署到本机tomcat的webapps下，启动tomcat。     
-    2.	打开控制台的URL，http://127.0.0.1:8080/cat/s/config?op=routerConfigUpdate  
+    1.	将上一步打包的war包部署到本机tomcat的webapps下，启动tomcat（war包路径为cat-home/target/cat-alpha-3.x.x.war）     
+    2.  cat服务需要部署在tomcat下的/cat路径下，方式请自行搜索“tomcat contextPath配置”
+    3.	打开控制台的URL，http://127.0.0.1:8080/cat/s/config?op=routerConfigUpdate  
+    4.  默认用户名：admin  默认密码：admin。CAT本身无登录和权限校验功能，请按需定制
     
     ```xml
     <?xml version="1.0" encoding="utf-8"?>
@@ -233,8 +236,10 @@ CAT主要由以下组件组成：
 
 - 集群模式
 
-    1.	将cat.war部署到10.1.1.1的tomcat的webapps下，启动tomcat     
-    2.	打开控制台的URL，http://10.1.1.1:8080/cat/s/config?op=routerConfigUpdate  
+    1.  将上一步打包的war包部署到本机tomcat的webapps下，启动tomcat（war包路径为cat-home/target/cat-alpha-3.x.x.war）     
+    2.  cat服务需要部署在tomcat下的/cat路径下，方式请自行搜索“tomcat contextPath配置”
+    3.	打开控制台的URL，http://10.1.1.1:8080/cat/s/config?op=routerConfigUpdate  
+    4.  默认用户名：admin  默认密码：admin。CAT本身无登录和权限校验功能，请按需定制
     
     ```xml
     <?xml version="1.0" encoding="utf-8"?>
