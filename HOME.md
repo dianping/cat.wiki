@@ -84,11 +84,11 @@
 
 ### Copyright and License
 
-[Apache 2.0 License.](/LICENSE)
+[Apache 2.0 License.](LICENSE)
 
 ### CAT 接入公司
 
-![Alt text](cat-home/src/main/webapp/images/logo/companys.png)
+![接入公司列表](https://github.com/dianping/cat/raw/master/cat-home/src/main/webapp/images/logo/companys.png)
 
 更多接入公司，欢迎在 <https://github.com/dianping/cat/issues/753> 登记
 
@@ -96,5 +96,5 @@
 
 我们需要知道你对Cat的一些看法以及建议：
 
-- Mail: cat@dianping.com，
+- Mail: cat@dianping.com
 - [**Issues**](https://github.com/dianping/cat/issues)
