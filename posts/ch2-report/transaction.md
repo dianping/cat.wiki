@@ -16,7 +16,7 @@
 
 Type统计界面展示了一个Transaction的第一层分类的视图，可以知道这段时间里面一个分类运行的次数，平均响应时间，延迟，以及分位线。
 
-![](../../resources/ch1-report/transaction_view.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch1-report/transaction_view.png)
 
 
 从上而下分析报表：

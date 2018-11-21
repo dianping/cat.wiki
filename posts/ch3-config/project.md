@@ -4,7 +4,7 @@
 
 #### 配置简介
 
-![](../../resources/ch2-config/project.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch2-config/project.png)
 
 1. CAT上项目名称：项目接入CAT后的唯一标识，来识别自己
 2. 事业部：项目所属事业部
@@ -17,7 +17,7 @@
 
 ### 机器分组配置
 
-![](../../resources/ch2-config/machine_group.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch2-config/machine_group.png)
 
 #### 机器分组配置简介
 
@@ -27,6 +27,6 @@
     
 #### 为什么需要配置机器分组
 
-![](../../resources/ch2-config/machine_group_view.png)
+![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch2-config/machine_group_view.png)
 
 将分组内的机器的数据做聚合，方便分析数据。如可以按机房分组，按照路由机器分组等，能够在机房粒度查看数据。
