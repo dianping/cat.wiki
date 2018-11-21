@@ -1,3 +1,5 @@
+![](https://github.com/dianping/cat/raw/master/cat-home/src/main/webapp/images/logo/cat_logo.png)
+
 **CAT**
  [![GitHub stars](https://img.shields.io/github/stars/dianping/cat.svg?style=social&label=Star&)](https://github.com/dianping/cat/stargazers)
  [![GitHub forks](https://img.shields.io/github/forks/dianping/cat.svg?style=social&label=Fork&)](https://github.com/dianping/cat/fork)
@@ -88,7 +90,7 @@
 
 ### CAT 接入公司
 
-![接入公司列表](https://github.com/dianping/cat/raw/master/cat-home/src/main/webapp/images/logo/companys.png)
+![](https://github.com/dianping/cat/raw/master/cat-home/src/main/webapp/images/logo/companys.png)
 
 更多接入公司，欢迎在 <https://github.com/dianping/cat/issues/753> 登记
 
