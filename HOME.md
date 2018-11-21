@@ -1,4 +1,4 @@
-![](https://github.com/dianping/cat/raw/master/cat-home/src/main/webapp/images/logo/cat_logo.png)
+![](https://github.com/dianping/cat/raw/master/cat-home/src/main/webapp/images/logo/cat_logo.png){:height="120px" width="350px"}
 
 **CAT**
  [![GitHub stars](https://img.shields.io/github/stars/dianping/cat.svg?style=social&label=Star&)](https://github.com/dianping/cat/stargazers)
