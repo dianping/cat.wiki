@@ -1,3 +1,5 @@
+# 常见问题
+
 ## 采样只会上报一部分数据吗？
 
 - 采样不影响 Transaction、Event、Heartbeat、Problem、Bussiness 报表，这些报表都在客户端做了轻量级的聚合处理，保证服务端的全量。
