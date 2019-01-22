@@ -75,3 +75,5 @@ The compiler in the server VM now provides correct stack backtraces for all "col
 ###2 如何计算
 - 时间跨度内的请求总量 / 时间跨度（总秒数）
 
+## CAT帐户管理问题
+- 默认账号是admin admin
