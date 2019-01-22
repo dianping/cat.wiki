@@ -51,11 +51,11 @@
 	}
 ```
 
-### IPV6解决办法
+## IPV6解决办法
  - -Dhost.ip 传入ip
  - -Djava.net.preferIPv4Stack=true
 
-### 看不到异常详细堆栈信息
+## 看不到异常详细堆栈信息
 - JVM就是为了性能考虑, 当一个内建的异常被抛出一定次数后, 会被重新编译, 抛出不带有堆栈的异常, 如果要禁用这个优化, 就得使用这个参数。
 - 使用 -XX:-OmitStackTraceInFastThrow 关闭此项优化可以强制打印堆栈。优点是便于排查问题, 缺点是可能会增大开销。
 - XX:-OmitStackTraceInFastThrow, 看看官方解释
