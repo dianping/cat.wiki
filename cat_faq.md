@@ -76,3 +76,6 @@ The compiler in the server VM now provides correct stack backtraces for all "col
 
 ## CAT帐户管理问题
 - 默认账号是admin admin
+
+## 多语言客户端支持情况
+- 目前支持java c c++ go node python，其他语言暂无计划
