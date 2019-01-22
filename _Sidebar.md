@@ -40,8 +40,11 @@
 * [服务端设计](server)
 * [模型设计](model)
 
+## FAQ
+
+* [常见问题](common_faq)
+
 ## 社区交流
 
-* [常见问题FAQ](faq)
 * [提交Issue](https://github.com/dianping/cat/issues/new)
 * [提交pull request](https://github.com/dianping/cat/compare)
