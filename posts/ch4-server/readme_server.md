@@ -30,7 +30,7 @@ docker exec <container_id> bash -c "mysql -uroot -Dcat < /init.sql"
 2. docker-compose.yml
     - 通过docker-compose启动的编排文件，文件中包含cat和mysql。可以屏蔽掉mysql的部分，并且修改cat的环境变量，改为真实的mysql连接信息。
 3. client.xml
-    - 不是必须的，配置client以后，cat会将运行的本机也作为一个监控端。
+    - CAT 初始化默认的路由列表，配置此文件可以将客户端数据上报指向到不同环境。
 4. datasources.sh
     - 辅助脚本，脚本作用时修改`datasources.xml`，使用环境变量中制定的mysql连接信息。（通过sed命令替换）
 
@@ -415,3 +415,5 @@ CAT主要由以下组件组成：
   - Tomcat启动：打成war包，将war包部署在Tomcat后，启动Tomcat 
   - test case启动：运行com.dianping.cat.TestServer 这个类，即可启动cat服务器；注意：执行的是startWebApp()这个test case
   
+
+
