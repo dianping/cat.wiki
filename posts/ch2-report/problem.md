@@ -13,7 +13,7 @@ Problem记录整个项目在运行过程中出现的问题，包括一些异常�
 7. long-cache，表示Transaction打点Cache.开头的慢请求
 
 ###报表介绍
-![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch1-report/problem.png)	
+![](resources/ch1-report/problem.png)	
 
 
 从上而下分析报表：
