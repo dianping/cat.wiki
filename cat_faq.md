@@ -96,5 +96,5 @@ public void test() throws Exception {
 
 ## 历史报表没有数据
 - https://github.com/dianping/cat/wiki/global 需要配置job-machine，这样才会执行历史任务。
-- 修改完配置后一定要重启服务，我以为修改配置能自动生效。
-
+- 历史模式要隔一天才可以看到，后端离线任务做天、周、月报表合并
+- 修改完配置后一定要重启服务
