@@ -14,6 +14,7 @@ CAT3.0推出多种语言的客户端，基本覆盖了主流开发语言。
 * [**Python**](https://github.com/dianping/cat/blob/master/lib/python)
 * [**Go**](https://github.com/dianping/cat/blob/master/lib/go)
 * [**Node.js**](https://github.com/dianping/cat/blob/master/lib/node.js)
+* [**.NET**](https://github.com/ctripcorp/cat.net 携程贡献)
 
 #### 2. 消息采样聚合
        
