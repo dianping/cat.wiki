@@ -10,4 +10,4 @@ CAT提供以下几种报表：
 
 - **[Heartbeat报表](heartbeat)**    JVM内部一些状态信息，比如Memory，Thread等
 
-- **[Business报表](business)**    业务监控报表，比如订单指标。与Transaction、Event、Problem不同，Business更偏向于宏观上的指标，另外三者偏向于微观代码的执行情况
+- **[Business报表](business)**    业务监控报表，比如订单指标，支付等业务指标
