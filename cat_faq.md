@@ -92,6 +92,6 @@ public void test() throws Exception {
 
 ## 自定义客户端的IP
 - cat目前采集默认机器内网IP，如果需要自定义，可以传入环境变量 host.ip 来自定义ip
-- 具体的源码在NetworkInterfaceManager类，业务可以自行扩展
+- 具体的源码在NetworkInterfaceManager类，业务可以自行扩展,比如说统一读取机器上一个环境properties的文件，这个文件内部存储了机器的IP地址以及机器名等
 
 
