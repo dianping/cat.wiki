@@ -14,7 +14,7 @@ Problem记录整个项目在运行过程中出现的问题，包括一些异常�
 
 ### 报表介绍
 
-![](resources/ch1-report/problem.png)	
+![](resources/ch1-report/problem.png)
 
 从上而下分析报表：
 

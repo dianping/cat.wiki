@@ -5,7 +5,7 @@
 
 Heartbeat报表是CAT客户端，以一分钟为周期，定期向服务端汇报当前运行时候的一些状态。
 
-![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch1-report/heartbeat_view.png)
+![](resources/ch1-report/heartbeat_view.png)
 
 从上而下分析报表：
 
@@ -51,3 +51,5 @@ Memory Free | 系统memoryFree情况
 FreePhysicalMemory | 物理内存剩余空间
 / Free | /根的使用情况
 /data Free | /data盘的使用情况
+
+

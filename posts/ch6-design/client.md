@@ -6,7 +6,7 @@ CAT客户端客户端是java，客户端在收集端数据方面使用ThreadLoca
 
 在监控场景下，为用户提供服务都是web容器，web容器比如Tomcat或者Jetty，后端的rpc服务端比如dubbo或者点评自研的服务框架pigeon，也都是基于线程池来实现的。业务方在处理业务逻辑时基本都是在一个线程内部调用后端服务，数据库，缓存等，将这些数据拿回来在进行业务逻辑逻辑封装，最后将结果展示给用户。所以将所有的监控请求作为一个监控上下文存入于线程变量就非常合适。
 	
-![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch4-design/client01.png)
+![](resources/ch4-design/client01.png)
 
 如上图业务执行业务逻辑的时候，就会把此次请求对应的监控存放于线程上下文中，存于上下文的其实是一个监控树的结构。在最后业务线程执行结束时，将监控对象存入一个异步内存队列中，CAT有个消费线程将队列内的数据异步发送到CAT服务端。
 
@@ -22,7 +22,7 @@ CAT客户端客户端是java，客户端在收集端数据方面使用ThreadLoca
 Transaction、Event、Heartbeat、Metric
 
 一段监控API的代码示例如下
-![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch4-design/client02.png)
+![](resources/ch4-design/client02.png)
 
 
 ### 序列化和通信
@@ -49,3 +49,5 @@ Transaction、Event、Heartbeat、Metric
 以前我们遇到过一个极端的例子，我们一个业务请求做餐饮加商铺的销售额，业务一般会通过for循环所有商铺的分店，结果就造成内存OOM了，后来发现这家店是肯德基，有几万分店，每个循环里面都会有数据库连接。在正常场景下，ThreadLocal内部的监控一个对象就存在几万个节点，导致业务Oldgc特别严重。所以说框架的代码是不能想象业务方会怎么用你的代码，需要考虑到任何情况下都可能有出问题的可能。
 
 在消耗CPU方面我们也遇到一个case，在某个客户端版本，CAT本地存储当前消息ID自增的大小，客户端使用了MappedByteBuffer这个类，这个类是一个文件内存映射，测试下来这个类的性能非常高，我们仅仅用这个存储了几个字节的对象，正常情况理论上不会有任何问题。在一次线上一个场景下，很多业务线程都block在这个上面。当系统IO存在瓶颈时候，MappedByteBuffer这个类使用也会变得很慢。后来的优化就是把这个io的操作异步化，所以客户端需要尽可能异步化，异步化序列化，异步化传输，异步化任何可能存在时间延迟的代码操作。
+
+

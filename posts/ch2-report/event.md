@@ -19,7 +19,7 @@ Type统计界面展示了一个Event的第一层分类的视图，Event相对于
 
 #### Type统计界面详细介绍
 
-![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch1-report/event.png)
+![](resources/ch1-report/event.png)
 
 从上而下分析报表：
 
@@ -30,11 +30,11 @@ Type统计界面展示了一个Event的第一层分类的视图，Event相对于
 5. **所有Type汇总报表** 第一层分类（Type），点击查看第二级分类（称为<font color=#FF4500>name</font>）数据：
     - Event的埋点的Type和Name由业务自己定义，当打点了Cat.newEvent(type, name)时，第一层分类是type，第二级分类是name。
     - 第二级分类数据叫是统计相同type下的所有name数据，如下图，数据均与第一级（type）一样的展示风格：
-    ![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch1-report/event_name.png)
+    ![](resources/ch1-report/event_name.png)
 
 6. **指标说明** 显示的是小时粒度第一级分类（type）的次数、错误数、失败率等数据。
-![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch1-report/event_detail1.png)
-![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch1-report/event_detail2.png)
+![](resources/ch1-report/event_detail1.png)
+![](resources/ch1-report/event_detail2.png)
 
 
 7. **指标说明** 显示的是小时粒度第一级分类（type）的次数、错误数、失败率等数据。
@@ -84,3 +84,4 @@ private boolean func2() {
     return true;
 }
 ```
+
