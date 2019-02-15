@@ -6,6 +6,11 @@ Problem记录整个项目在运行过程中出现的问题，包括一些异常�
 
 1. 业务代码显示调用Cat.logError(e) API进行埋点，具体埋点说明可查看埋点文档。
 2. 与LOG框架集成，会捕获log日志中有异常堆栈的exception日志。
+3. long-url，表示Transaction打点URL的慢请求
+4. long-sql，表示Transaction打点SQL的慢请求
+5. long-service，表示Transaction打点Service或者PigeonService的慢请求
+6. long-call，表示Transaction打点Call或者PigeonCall的慢请求
+7. long-cache，表示Transaction打点Cache.开头的慢请求
 
 ###报表介绍
 ![](https://github.com/dianping/cat/raw/master/cat-doc/resources/ch1-report/problem.png)	
