@@ -88,5 +88,10 @@ public void test() throws Exception {
 ## 多语言客户端支持情况
 
 - 目前支持 Java C/C++ Go Node Python，其他语言暂无计划
+- NET语言客户端，携程的开源 https://github.com/ctripcorp/cat.net
+
+## 自定义客户端的IP
+- cat目前采集默认机器内网IP，如果需要自定义，可以传入环境变量 host.ip 来自定义ip
+- 具体的源码在NetworkInterfaceManager类，业务可以自行扩展
 
 
