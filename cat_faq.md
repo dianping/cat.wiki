@@ -91,10 +91,14 @@ public void test() throws Exception {
 - .NET语言客户端，携程的开源 https://github.com/ctripcorp/cat.net
 
 ## 自定义客户端的IP
-- cat目前采集默认机器内网IP，如果需要自定义，可以传入环境变量 host.ip 来自定义ip
-- 具体的源码在NetworkInterfaceManager类，业务可以自行扩展,比如说统一读取机器上一个环境properties的文件，这个文件内部存储了机器的IP地址以及机器名等
+
+- CAT 目前采集默认机器内网IP，如果需要自定义，可以传入环境变量 host.ip 来自定义ip
+- 具体的源码在 NetworkInterfaceManager 类，业务可以自行扩展,比如说统一读取机器上一个环境properties的文件，这个文件内部存储了机器的IP地址以及机器名等
 
 ## 历史报表没有数据
-- https://github.com/dianping/cat/wiki/global 需要配置job-machine，这样才会执行历史任务。
+
+- https://github.com/dianping/cat/wiki/global 需要配置 job-machine，这样才会执行历史任务。
 - 历史模式要隔一天才可以看到，后端离线任务做天、周、月报表合并
 - 修改完配置后一定要重启服务
+
+
