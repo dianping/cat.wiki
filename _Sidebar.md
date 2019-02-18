@@ -20,7 +20,7 @@
 * [项目配置](project)
 * [告警配置](alarm)
 * [全局配置](global)
-* [业务指标](business)
+* [业务指标配置](business_config)
 
 
 ## 服务端部署
