@@ -21,6 +21,7 @@
 * [告警配置](alarm)
 * [全局配置](global)
 * [业务指标配置](business_config)
+* [心跳报表配置](heartbeat_config)
 
 
 ## 服务端部署
@@ -48,3 +49,5 @@
 
 * [提交Issue](https://github.com/dianping/cat/issues/new)
 * [提交pull request](https://github.com/dianping/cat/compare)
+
+
