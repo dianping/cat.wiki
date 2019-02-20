@@ -105,4 +105,6 @@ public void test() throws Exception {
 - 历史模式要隔一天才可以看到，后端离线任务做天、周、月报表合并
 - 修改完配置后一定要重启服务
 
+## cat的数据API
+- 开源版本在当前url下加上 &forceDownload=xml，可以看到当前数据页面模型，但这个api性能偏差，不建议大范围做数据拉取，会影响数据处理
 
