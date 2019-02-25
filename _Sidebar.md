@@ -20,6 +20,7 @@
 * [项目配置](project)
 * [告警配置](alarm)
 * [全局配置](global)
+* [路由配置](router_config)
 * [业务指标配置](business_config)
 * [心跳报表配置](heartbeat_config)
 
