@@ -97,7 +97,7 @@ CAT主要由以下组件组成：
     
         ```bash
         mkdir /data
-        chmod 777 /data/ -R
+        chmod -R 777 /data/
         ```
 - Windows
 
