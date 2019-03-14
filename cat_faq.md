@@ -117,4 +117,5 @@ public static void logRemoteCallClient(Context ctx) {
  }
 ```
 -  业务项目之前用的是1.4.0版本的cat，分布式调用链都正常显示，升级为3.0.0版本的cat时，由于logRemoteCallClient方法内部的domain是default导致调用链异常。
--  业务代码必须从Cat.logRemoteCallClient(catContext)改为Cat.logRemoteCallClient(catContext,Cat.getManager().getDomain());才可以正常显示调用链。
+-  业务代码必须从Cat.logRemoteCallClient(catContext)改为Cat.logRemoteCallClient(catContext,"${targertDomain}");才可以正常显示调用链。
+-  注意，这里面domain，是调用服务端的domain，并不是本身的domain
