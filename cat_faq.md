@@ -109,10 +109,12 @@ public void test() throws Exception {
 - 开源版本在当前url下加上 &forceDownload=xml，可以看到当前数据页面模型，但这个api性能偏差，不建议大范围做数据拉取，会影响数据处理
 
 ## cat3.0升级logRemoteCallClient API需要业务迁移
-1.4.0版本的logRemoteCallClient方法内部的domain取的是当前项目的app.name
-3.0.0版本的logRemoteCallClient方法内部的domain是default
+- 1.4.0版本的logRemoteCallClient方法内部的domain取的是当前项目的app.name
+- 3.0.0版本的logRemoteCallClient方法内部的domain是default
+``` 
 public static void logRemoteCallClient(Context ctx) {
-logRemoteCallClient(ctx, "default");
-}
-业务项目之前用的是1.4.0版本的cat，分布式调用链都正常显示，升级为3.0.0版本的cat时，由于logRemoteCallClient方法内部的domain是default导致调用链异常。
-业务代码必须从Cat.logRemoteCallClient(catContext)改为Cat.logRemoteCallClient(catContext,Cat.getManager().getDomain());才可以正常显示调用链。
+ logRemoteCallClient(ctx, "default");
+ }
+```
+-  业务项目之前用的是1.4.0版本的cat，分布式调用链都正常显示，升级为3.0.0版本的cat时，由于logRemoteCallClient方法内部的domain是default导致调用链异常。
+-  业务代码必须从Cat.logRemoteCallClient(catContext)改为Cat.logRemoteCallClient(catContext,Cat.getManager().getDomain());才可以正常显示调用链。
