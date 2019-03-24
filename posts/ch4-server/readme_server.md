@@ -69,14 +69,15 @@ CAT主要由以下组件组成：
 
 #### **步骤1：** 部署tomcat
 
-- 调整启动参数，修改 catalina.sh文件【服务端】
+- 调整启动参数，修改 catalina.sh文件，建议在tomcat bin下新建setenv.sh然后添加环境变量【服务端】
 
     1. 需要每台CAT集群10.1.1.1，10.1.1.2，10.1.1.3都进行部署
     2. 建议使用cms gc策略
     3. 建议cat的使用堆大小至少10G以上，开发环境启动2G堆启动即可
-
+    4. 不希望使用软连接的同学，可以定义CAT_HOME为自定义目录。
     ```bash
-    CATALINA_OPTS="$CATALINA_OPTS -server -Djava.awt.headless=true -Xms25G -Xmx25G -XX:PermSize=256m -XX:MaxPermSize=256m -XX:NewSize=10144m -XX:MaxNewSize=10144m -XX:SurvivorRatio=10 -XX:+UseParNewGC -XX:ParallelGCThreads=4 -XX:MaxTenuringThreshold=13 -XX:+UseConcMarkSweepGC -XX:+DisableExplicitGC -XX:+UseCMSInitiatingOccupancyOnly -XX:+ScavengeBeforeFullGC -XX:+UseCMSCompactAtFullCollection -XX:+CMSParallelRemarkEnabled -XX:CMSFullGCsBeforeCompaction=9 -XX:CMSInitiatingOccupancyFraction=60 -XX:+CMSClassUnloadingEnabled -XX:SoftRefLRUPolicyMSPerMB=0 -XX:-ReduceInitialCardMarks -XX:+CMSPermGenSweepingEnabled -XX:CMSInitiatingPermOccupancyFraction=70 -XX:+ExplicitGCInvokesConcurrent -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.EPollSelectorProvider -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager -Djava.util.logging.config.file="%CATALINA_HOME%\conf\logging.properties" -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCApplicationConcurrentTime -XX:+PrintHeapAtGC -Xloggc:/data/applogs/heap_trace.txt -XX:-HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/data/applogs/HeapDumpOnOutOfMemoryError -Djava.util.Arrays.useLegacyMergeSort=true"
+    export CAT_HOME=/data/appdatas/cat/
+    CATALINA_OPTS="$CATALINA_OPTS -server -DCAT_HOME=$CAT_HOME -Djava.awt.headless=true -Xms25G -Xmx25G -XX:PermSize=256m -XX:MaxPermSize=256m -XX:NewSize=10144m -XX:MaxNewSize=10144m -XX:SurvivorRatio=10 -XX:+UseParNewGC -XX:ParallelGCThreads=4 -XX:MaxTenuringThreshold=13 -XX:+UseConcMarkSweepGC -XX:+DisableExplicitGC -XX:+UseCMSInitiatingOccupancyOnly -XX:+ScavengeBeforeFullGC -XX:+UseCMSCompactAtFullCollection -XX:+CMSParallelRemarkEnabled -XX:CMSFullGCsBeforeCompaction=9 -XX:CMSInitiatingOccupancyFraction=60 -XX:+CMSClassUnloadingEnabled -XX:SoftRefLRUPolicyMSPerMB=0 -XX:-ReduceInitialCardMarks -XX:+CMSPermGenSweepingEnabled -XX:CMSInitiatingPermOccupancyFraction=70 -XX:+ExplicitGCInvokesConcurrent -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.EPollSelectorProvider -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager -Djava.util.logging.config.file="$CATALINA_HOME\conf\logging.properties" -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCApplicationConcurrentTime -XX:+PrintHeapAtGC -Xloggc:/data/applogs/heap_trace.txt -XX:-HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/data/applogs/HeapDumpOnOutOfMemoryError -Djava.util.Arrays.useLegacyMergeSort=true"
     ```
 
 - 修改中文乱码 tomcat conf 目录下 server.xml
@@ -94,7 +95,7 @@ CAT主要由以下组件组成：
 
     1. 要求/data/目录能进行读写操作，如果/data/目录不能写，建议使用linux的软链接链接到一个固定可写的目录。
     2. 此目录会存一些CAT必要的配置文件以及运行时候的数据存储目录。
-    
+    3. CAT支持CAT_HOME环境变量，可以通过JVM参数修改默认的路径。
         ```bash
         mkdir /data
         chmod -R 777 /data/
@@ -104,7 +105,7 @@ CAT主要由以下组件组成：
     对程序运行盘下的/data/appdatas/cat和/data/applogs/cat有读写权限。`例如cat服务运行在e盘的tomcat中，则需要对e:/data/appdatas/cat和e:/data/applogs/cat有读写权限。`
 
 
-#### **步骤3：** 配置/data/appdatas/cat/client.xml
+#### **步骤3：** 配置/data/appdatas/cat/client.xml ($CAT_HOME/client.xml)
 
 - 说明
 
@@ -155,7 +156,7 @@ CAT主要由以下组件组成：
     2. 注意2：`数据库编码使用utf8mb4，否则可能造成中文乱码等问题`
 
 
-#### **步骤5：** 配置/data/appdatas/cat/datasources.xml
+#### **步骤5：** 配置/data/appdatas/cat/datasources.xml($CAT_HOME/datasources.xml)
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -347,9 +348,9 @@ CAT主要由以下组件组成：
              <property name="remote-servers" value="10.1.1.1:8080,10.1.1.2:8080,10.1.1.3:8080"/>
           </properties>
           <storage  local-base-dir="/data/appdatas/cat/bucket/" max-hdfs-storage-time="15" local-report-storage-time="7" local-logivew-storage-time="7">
-            <hdfs id="logview" max-size="128M" server-uri="hdfs://10.1.77.86/user/cat" base-dir="logview"/>
-            <hdfs id="dump" max-size="128M" server-uri="hdfs://10.1.77.86/user/cat" base-dir="dump"/>
-            <hdfs id="remote" max-size="128M" server-uri="hdfs://10.1.77.86/user/cat" base-dir="remote"/>
+            <hdfs id="logview" max-size="128M" server-uri="hdfs://10.1.77.86/" base-dir="user/cat/logview"/>
+            <hdfs id="dump" max-size="128M" server-uri="hdfs://10.1.77.86/" base-dir="user/cat/dump"/>
+            <hdfs id="remote" max-size="128M" server-uri="hdfs://10.1.77.86/" base-dir="user/cat/remote"/>
           </storage>
           <consumer>
              <long-config default-url-threshold="1000" default-sql-threshold="100" default-service-threshold="50">
@@ -384,14 +385,13 @@ CAT主要由以下组件组成：
     
       * property local-report-storage-time : 定义本地报告存放时长，单位为（天）
       * property local-logivew-storage-time : 定义本地日志存放时长，单位为（天）
-      * property local-base-dir : 定义本地数据存储目录
+      * property local-base-dir : 定义本地数据存储目录，此目录为上传到HDFS时所查找的源文件路径
       * property hdfs : 定义HDFS配置信息，便于直接登录系统
-      * property server-uri : 定义HDFS服务地址
+      * property server-uri : 定义HDFS服务地址，支持配置Nameservice
       * property console : 定义服务控制台信息
       * property remote-servers : 定义HTTP服务列表，（远程监听端同步更新服务端信息即取此值）
       * ldap : 定义LDAP配置信息（这个可以忽略）
       * ldapUrl : 定义LDAP服务地址（这个可以忽略）
-
 
 #### **步骤9：** 重启不影响数据可用性
 
@@ -416,4 +416,52 @@ CAT主要由以下组件组成：
   - test case启动：运行com.dianping.cat.TestServer 这个类，即可启动cat服务器；注意：执行的是startWebApp()这个test case
   
 
+### 附录1 CAT使用HDFS存储logview
 
+#### 配置说明
+```
+<hdfs id="logview" max-size="128M" server-uri="hdfs://dc1" base-dir="cat/logview"/>
+```
+server-uri是HDFS文件系统的URI，base-dir为cat/logview 实际上写入的路径为 `hdfs://dc1/user/<cat>/cat/logview`
+
+**注意请使用可以访问HDFS集群的Linux账户启动CAT Server，也就是keytab所对应的Linux账户。这里假设用户名是cat**
+
+#### Kerberos
+```
+<properties>
+    <property name="hadoop.security.authentication" value="kerberos"/>
+    <property name="dfs.namenode.kerberos.principal" value="hdfs/YYY.XXX.COM"/>
+    <property name="dfs.cat.kerberos.principal" value="cat/xx.xx.xxx.xxx@YYY.XXX.COM"/>
+    <property name="dfs.cat.keytab.file" value="/path/to/keytab/cat.keytab_xx.xx.xxx.xxx"/>
+    <property name="java.security.krb5.realm" value="YYY.XXX.COM"/>
+    <property name="java.security.krb5.kdc" value="AA.BB.CC.DD"/>
+</properties>
+```
+注意: 
+- name 中的cat 不需要替换，他是代码的固定配置名称。只需要改value的部分。
+
+- 相关配置，可以查阅/etc/krb5.conf，或者询问集群运维。
+
+
+#### HDFS使用Nameservice：
+
+注意当使用HDFS Nameservice时，例如server-uri="hdfs://dc1/"时，请将core-site.xml和hdfs-site.xml所在目录加入ClassPath，例如/etc/hadoop/conf/
+```
+export CLASSPATH=$CLASSPATH:/etc/hadoop/conf/
+```
+
+CAT 上传文件的Transaction为 System/UploadDump，可去CAT中查看是否成功。亦可以在HDFS中检查:
+```
+hadoop fs -ls hdfs://dc1/<cat account>/cat/logview
+```
+
+#### 常见Kerberos 错误
+```
+No valid credentials provided(Mechanism level: Failed to find any Kerberos tgt)
+```
+解决方案，在CAT Server端加入JVM启动参数
+```
+-Djavax.security.auth.useSubjectCredsOnly=false
+```
+参见：
+https://docs.oracle.com/javase/8/docs/technotes/guides/security/jgss/tutorials/Troubleshooting.html
