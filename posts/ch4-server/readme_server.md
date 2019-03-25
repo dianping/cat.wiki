@@ -475,6 +475,8 @@ https://docs.oracle.com/javase/8/docs/technotes/guides/security/jgss/tutorials/T
 ```
 Caused by: javax.security.sasl.SaslException: GSS initiate failed [Caused by GSSException: No valid credentials provided (Mechanism level: Attempt to obtain new INITIATE credentials failed! (null))] 
 ```
+详细错误参见 [ISSUE #1644](https://github.com/dianping/cat/issues/1644)
+
 解决方案，开启kerberos debug级别日志, 如果看到：
 ```
 unsupported key type found the default TGT: 18
