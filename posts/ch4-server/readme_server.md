@@ -456,6 +456,7 @@ hadoop fs -ls hdfs://dc1/<cat account>/cat/logview
 ```
 
 #### 常见Kerberos 错误
+**错误1**
 ```
 No valid credentials provided(Mechanism level: Failed to find any Kerberos tgt)
 ```
@@ -466,6 +467,11 @@ No valid credentials provided(Mechanism level: Failed to find any Kerberos tgt)
 参见：
 https://docs.oracle.com/javase/8/docs/technotes/guides/security/jgss/tutorials/Troubleshooting.html
 
+
+***
+
+
+**错误2**
 ```
 Caused by: javax.security.sasl.SaslException: GSS initiate failed [Caused by GSSException: No valid credentials provided (Mechanism level: Attempt to obtain new INITIATE credentials failed! (null))] 
 ```
@@ -490,4 +496,4 @@ grant {
     permission javax.crypto.CryptoPermission *, 128;
 };
 ```
-说明该JDK版本 因为某些国家的进口管制限制，默认不支持AES 256的加密解密。需要去Oracle官网下载并替换`local_policy.jar`和`US_export_policy`
+说明该JDK版本 因为某些国家的进口管制限制，默认不支持AES 256的加密解密。需要去Oracle官网下载并替换`local_policy.jar`和`US_export_policy.jar`。(这两个文件在$JAVA_HOME/jre/lib/security/)
