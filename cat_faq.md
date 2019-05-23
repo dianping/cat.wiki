@@ -108,6 +108,10 @@ public void test() throws Exception {
 - 历史模式要隔一天才可以看到，后端离线任务做天、周、月报表合并
 - 修改完配置后一定要重启服务
 
+## 出现java.net.UnknownHostException: test
+- 这个是cat需要集成公司内部的告警接口，cat本身不会自动发邮件、短信等，cat需要每个公司的研发自己配置http的api，cat通过调用这个api进行告警发送。在cat默认demo里面是写死的test域名，你得需要根据公司实际情况进行配置。具体可以参考文档中告警集成部分。
+
+
 ## cat的数据API
 - 开源版本在当前url下加上 &forceDownload=xml，可以看到当前数据页面模型，但这个api性能偏差，不建议大范围做数据拉取，会影响数据处理
 
