@@ -111,6 +111,10 @@ public void test() throws Exception {
 ## 出现java.net.UnknownHostException: test
 - 这个是cat需要集成公司内部的告警接口，cat本身不会自动发邮件、短信等，cat需要每个公司的研发自己配置http的api，cat通过调用这个api进行告警发送。在cat默认demo里面是写死的test域名，你得需要根据公司实际情况进行配置。具体可以参考文档中告警集成部分。
 
+## 本地开发环境找不到类
+- 根据ide的类型，在cat目录中执行 mvn eclipse:eclipse 或者 mvn idea:idea，此步骤会生成一些代码文件，直接导入到工程会发现找不到类
+- 如果ide是eclipse，将源码以普通项目到入eclipse中，注意不要以maven项目导入工程
+- 具体可以参考服务端部署文档 https://github.com/dianping/cat/wiki/readme_server 
 
 ## cat的数据API
 - 开源版本在当前url下加上 &forceDownload=xml，可以看到当前数据页面模型，但这个api性能偏差，不建议大范围做数据拉取，会影响数据处理
