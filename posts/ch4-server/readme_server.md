@@ -26,7 +26,7 @@ CAT主要由以下组件组成：
 #### 安装CAT集群步骤概览
 
 1. 初始化Mysql数据库，`一套CAT集群需要部署一个数据库`，数据库脚本script/CatApplication.sql
-2. （本机模式忽略）准备三台CAT服务器，IP假设为10.1.1.1，10.1.1.2，10.1.1.3，下面的集群模式安装会以这些IP为例
+2. 准备若干台CAT服务器用于搭建集群，假设目前有IP为10.1.1.1，10.1.1.2，10.1.1.3的三台服务器，以下部署方式会以这些IP为例
 3. 初始化/data/目录，配置几个配置文件/data/appdatas/cat/*.xml 几个配置文件，具体下面有详细说明
 4. `打包并重命名为cat.war`，放入tomcat容器webapps根目录下，并启动tomcat
 5. 修改服务器配置、及路由配置，重启tomcat
@@ -37,7 +37,7 @@ CAT主要由以下组件组成：
 - 调整启动参数，修改 catalina.sh文件，建议在tomcat bin下新建setenv.sh然后添加环境变量【服务端】
 
     1. 需要每台CAT集群10.1.1.1，10.1.1.2，10.1.1.3都进行部署
-    2. 建议使用cms gc策略
+    2. 建议使用Cms Gc策略
     3. 建议cat的使用堆大小至少10G以上，开发环境启动2G堆启动即可
     4. 不希望使用软连接的同学，可以定义CAT_HOME为自定义目录。
     ```bash
@@ -79,20 +79,9 @@ CAT主要由以下组件组成：
     3. 不同环境这份文件不一样，比如区分prod环境以及test环境，在美团点评内部一共是2套环境的CAT，一份是生产环境，一份是测试环境
     4. 注意：当路由错误，且该文件夹下存在client_cache.xml，请删除client_cache.xml，再重启服务
 
-- 本机模式
+- 集群配置
 
-    ```xml   
-    <?xml version="1.0" encoding="utf-8"?>
-    <config mode="client">
-        <servers>
-            <server ip="127.0.0.1" port="2280" http-port="8080"/>
-        </servers>
-    </config>
-    ```
-
-- 集群模式
-
-    假设CAT服务端有三个IP，10.1.1.1，10.1.1.2，10.1.1.3，`2280是默认的CAT服务端接受数据的端口，不允许修改，http-port是Tomcat启动的端口，默认是8080，建议使用默认端口`
+    以10.1.1.1，10.1.1.2，10.1.1.3三台CAT服务器为例：
         
     ```xml  
     <?xml version="1.0" encoding="utf-8"?>
@@ -104,6 +93,8 @@ CAT主要由以下组件组成：
         </servers>
     </config>
     ```
+    
+    > `2280是默认的CAT服务端接受数据的端口，不允许修改，http-port是Tomcat启动的端口，默认是8080，建议使用默认端口`
 
 #### **步骤4：** 安装CAT的数据库
 
@@ -181,61 +172,41 @@ CAT主要由以下组件组成：
     
 #### **步骤7：** war部署
 
-- 本机模式
-
-    1.	将上一步打包的war包部署到本机tomcat的webapps下，启动tomcat（war包路径为cat-home/target/cat-alpha-3.x.x.war）     
-    2.  cat服务需要部署在tomcat下的/cat路径下，方式请自行搜索“tomcat contextPath配置”
-    3.	打开控制台的URL，http://127.0.0.1:8080/cat/s/config?op=routerConfigUpdate  
-    4.  默认用户名：admin  默认密码：admin。CAT本身无登录和权限校验功能，请按需定制
+1. 将步骤6的war包部署到本机tomcat的webapps下，启动tomcat。
+2. Cat服务需要部署在tomcat下的/cat路径下，方式请自行搜索“tomcat contextPath配置”
+3. 打开控制台的URL，http://10.1.1.1:8080/cat/s/config?op=routerConfigUpdate  
+4. 默认用户名：admin  默认密码：admin。CAT本身无登录和权限校验功能，请按需定制
+5. 更新配置示例如下：
     
-    ```xml
-    <?xml version="1.0" encoding="utf-8"?>
-    <router-config backup-server="127.0.0.1" backup-server-port="2280">
-       <default-server id="127.0.0.1" weight="1.0" port="2280" enable="true"/>
-       <network-policy id="default" title="default" block="false" server-group="default_group">
-       </network-policy>
-       <server-group id="default_group" title="default-group">
-          <group-server id="127.0.0.1"/>
-       </server-group>
-    </router-config>
-    ```
-
-- 集群模式
-
-    1.  将上一步打包的war包部署到本机tomcat的webapps下，启动tomcat（war包路径为cat-home/target/cat-alpha-3.x.x.war）     
-    2.  cat服务需要部署在tomcat下的/cat路径下，方式请自行搜索“tomcat contextPath配置”
-    3.	打开控制台的URL，http://10.1.1.1:8080/cat/s/config?op=routerConfigUpdate  
-    4.  默认用户名：admin  默认密码：admin。CAT本身无登录和权限校验功能，请按需定制
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<router-config backup-server="10.1.1.1" backup-server-port="2280">
+   <default-server id="10.1.1.1" weight="1.0" port="2280" enable="false"/>
+   <default-server id="10.1.1.2" weight="1.0" port="2280" enable="true"/>
+   <default-server id="10.1.1.3" weight="1.0" port="2280" enable="true"/>
+   <network-policy id="default" title="default" block="false" server-group="default_group">
+   </network-policy>
+   <server-group id="default_group" title="default-group">
+      <group-server id="10.1.1.2"/>
+      <group-server id="10.1.1.3"/>
+   </server-group>
+   <domain id="cat">
+      <group id="default">
+         <server id="10.1.1.2" port="2280" weight="1.0"/>
+         <server id="10.1.1.3" port="2280" weight="1.0"/>
+      </group>
+   </domain>
+</router-config>
+```
     
-    ```xml
-    <?xml version="1.0" encoding="utf-8"?>
-    <router-config backup-server="10.1.1.1" backup-server-port="2280">
-       <default-server id="10.1.1.1" weight="1.0" port="2280" enable="false"/>
-       <default-server id="10.1.1.2" weight="1.0" port="2280" enable="true"/>
-       <default-server id="10.1.1.3" weight="1.0" port="2280" enable="true"/>
-       <network-policy id="default" title="default" block="false" server-group="default_group">
-       </network-policy>
-       <server-group id="default_group" title="default-group">
-          <group-server id="10.1.1.2"/>
-          <group-server id="10.1.1.3"/>
-       </server-group>
-       <domain id="cat">
-          <group id="default">
-             <server id="10.1.1.2" port="2280" weight="1.0"/>
-             <server id="10.1.1.3" port="2280" weight="1.0"/>
-          </group>
-       </domain>
-    </router-config>
-    ```
-    
-    3.	重启10.1.1.1的机器的tomcat
-    4.	将cat.war部署到10.1.1.2，10.1.1.3这两台机器中，启动tomcat
+5.	重启10.1.1.1的机器的tomcat
+6.	将cat.war部署到10.1.1.2，10.1.1.3这两台机器中，启动tomcat
 
-    说明：
+说明：
 
-    1. 注意10.1.1.1，10.1.1.2，10.1.1.3这几个IP需要`替换为自己实际的IP`，修改路由配置仅仅需要修改一次即可，这部分数据会存入mysql中。
-    2. `enable=false表示机器不可用，10.1.1.1机器不做为消费机集群。所有客户端上报的消息都由于10.1.1.2，10.1.1.3来处理`。
-    3. 更多服务端机器按需添加Xml配置即可。
+1. 注意10.1.1.1，10.1.1.2，10.1.1.3这几个IP需要`替换为自己实际的IP`，修改路由配置仅仅需要修改一次即可，这部分数据会存入mysql中。
+2. `enable=false表示机器不可用，10.1.1.1机器不做为消费机集群。所有客户端上报的消息都由于10.1.1.2，10.1.1.3来处理`。
+3. 更多服务端机器按需添加Xml配置即可。
 
 
 #### **步骤8：** 服务端配置
@@ -244,56 +215,18 @@ CAT主要由以下组件组成：
 
 `说明：这个只需要更新一次，配置是保存在mysql的数据库里面。`
 
-- CAT节点的不同职责
+- CAT节点职责
 
     1.	控制台 - 提供给业务人员进行数据查看【默认所有的cat节点都可以作为控制台，不可配置】
     2.	消费机 - 实时接收业务数据，实时处理，提供实时分析报表【默认所有的cat节点都可以作为消费机，不可配置】
     3.	告警端 - 启动告警线程，进行规则匹配，发送告警（目前仅支持单点部署）【可以配置】
     4.	任务机 - 做一些离线的任务，合并天、周、月等报表 【可以配置】
-
-- 本机模式
-
-    本机模式可直接复制以下内容，点击提交。
-
-    ```xml
-    <?xml version="1.0" encoding="utf-8"?>
-    <server-config>
-       <server id="default">
-          <properties>
-             <property name="local-mode" value="false"/>
-             <property name="job-machine" value="false"/>
-             <property name="send-machine" value="false"/>
-             <property name="alarm-machine" value="false"/>
-             <property name="hdfs-enabled" value="false"/>
-             <property name="remote-servers" value="127.0.0.1:8080"/>
-          </properties>
-          <storage  local-base-dir="/data/appdatas/cat/bucket/" max-hdfs-storage-time="15" local-report-storage-time="7" local-logivew-storage-time="7">
-            <hdfs id="logview" max-size="128M" server-uri="hdfs://10.1.77.86/user/cat" base-dir="logview"/>
-            <hdfs id="dump" max-size="128M" server-uri="hdfs://10.1.77.86/user/cat" base-dir="dump"/>
-            <hdfs id="remote" max-size="128M" server-uri="hdfs://10.1.77.86/user/cat" base-dir="remote"/>
-          </storage>
-          <consumer>
-             <long-config default-url-threshold="1000" default-sql-threshold="100" default-service-threshold="50">
-                <domain name="cat" url-threshold="500" sql-threshold="500"/>
-                <domain name="OpenPlatformWeb" url-threshold="100" sql-threshold="500"/>
-             </long-config>
-          </consumer>
-       </server>
-       <server id="127.0.0.1"> <!-- 本机模式这个IP替换为cat拿到的内网IP，此IP是看transaction报表下cat的自己上报的IP，用127.0.0.1是没用的。 -->
-          <properties>
-             <property name="job-machine" value="true"/>
-             <property name="alarm-machine" value="true"/>
-             <property name="send-machine" value="true"/>
-          </properties>
-       </server>
-    </server-config>
-    ```
     
-- 集群模式
+- 集群配置
 
     线上做多集群部署，假设有10.1.1.1，10.1.1.2，10.1.1.3这三台机器
     
-    1. 建议选取一台10.1.1.1 负责角色有控制台、告警端、任务机，建议配置域名访问CAT，就配置一台机器10.1.1.1一台机器挂在域名下面
+    1. 建议选取一台或多台机器负责角色有控制台、告警端、任务机，例如10.1.1.1。配置域名访问CAT，该域名关联至10.1.1.1
     2. 10.1.1.2，10.1.1.3 负责消费机处理，这样能做到有效隔离，任务机、告警等问题不影响实时数据处理
     3. remote-servers 这个一定要配置正确，端口号为8080，这里面的remote-servers为10.1.1.1:8080,10.1.1.2:8080,10.1.1.3:8080
     4. 完成以上步骤，重启下当前CAT节点
