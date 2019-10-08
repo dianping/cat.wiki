@@ -1,3 +1,3 @@
 [CAT](https://github.com/dianping/cat) - [Star](https://github.com/dianping/cat/stargazers) - [Issue](https://github.com/dianping/cat/issues)
 
-![喵喵喵](https://www.google.com/url?sa=i&source=images&cd=&cad=rja&uact=8&ved=2ahUKEwixuOPtqYzlAhXIo54KHa9xCloQjRx6BAgBEAQ&url=%2Furl%3Fsa%3Di%26source%3Dimages%26cd%3D%26ved%3D%26url%3Dhttps%253A%252F%252Fm.weibo.cn%252Fstatus%252F4415456053918016%26psig%3DAOvVaw0PnlKRbGbJ3IK7WnjJ_KGe%26ust%3D1570612554451496&psig=AOvVaw0PnlKRbGbJ3IK7WnjJ_KGe&ust=1570612554451496)
+![喵喵喵](http://image.bqber.com/expressions/101566245401391.gif)
