@@ -313,7 +313,7 @@ CAT主要由以下组件组成：
   - Tomcat启动：打成war包，将war包部署在Tomcat后，启动Tomcat 
   - test case启动：运行com.dianping.cat.TestServer 这个类，即可启动cat服务器；注意：执行的是startWebApp()这个test case
   
-
+？
 ### 附录1 CAT使用HDFS存储logview
 
 #### 配置说明
