@@ -17,8 +17,9 @@
 
 ## CAT 显示出问题服务端？
 
-- 建议cat配置的都使用服务端内网的 IP，CAT 使用环境应该是内网，什么是内网 IP，可以自行 google 搜索。CAT 优先使用内网 IP，可以查看 CAT 上报 transaction 报表里面IP信息。
+- 遇到这个问题一般是这台机器多个网络IP，建议cat配置的都使用服务端内网的 IP，CAT 使用环境应该是内网，什么是内网 IP，可以自行 google 搜索。CAT 优先使用内网 IP，可以查看 CAT 上报 transaction 报表里面IP信息
 - 这个显示不影响数据上报和监控，仅仅是IP配置不规范
+- 可以用-Dhost.ip=${ip}进行通过环境变量设置
 
 ## 修改/data/目录？
 
