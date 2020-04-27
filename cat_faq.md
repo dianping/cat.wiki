@@ -132,7 +132,7 @@ import com.dianping.cat.consumer.state.model.transform.DefaultMerger;
 这些类（包括但不限于）是codegen-maven-plugin生成的。
 具体执行时机为：maven的 Phase: generate-sources, 绑定的Goal: dal-model。
 
-### 
+### 解决
 至少执行一次 `mvn generate-sources`，执行之后可以看到：
 `cat-core/target/generated-sources`下有
 ```
