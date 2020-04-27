@@ -347,6 +347,7 @@ server-uri是HDFS文件系统的URI，base-dir为cat/logview 实际上写入的�
 ```
 export CLASSPATH=$CLASSPATH:/etc/hadoop/conf/
 ```
+*注意，对于tomcat，不要在start.sh内修改CLASSPATH，得按照catalina.sh中的注释要求，在同级目录下新建、修改setenv.sh文件*
 
 CAT 上传文件的Transaction为 System/UploadDump，可去CAT中查看是否成功。亦可以在HDFS中检查:
 ```
