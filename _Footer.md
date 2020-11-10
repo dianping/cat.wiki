@@ -1,1 +1,1 @@
-this is custom footer 1112222
+this is custom footer
