@@ -1,1 +1,1 @@
-this is custom footer
+thanks
