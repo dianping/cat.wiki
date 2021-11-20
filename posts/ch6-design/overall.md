@@ -3,7 +3,7 @@
 在整个CAT从开发至今，一直秉承着简单的架构就是最好的架构原则，整个CAT主要分为三个模块，cat-client，cat-consumer，cat-home。
 
 - cat-client 提供给业务以及中间层埋点的底层sdk。
-- cat-consumer 用于实时分析从客户端的提供的数据。
+- cat-consumer 用于实时分析从客户端提供的数据。
 - cat-home 作为用户提供给用户的展示的控制端。
 
 在实际开发和部署中，cat-consumer和cat-home是部署在一个jvm内部，每个CAT服务端都可以作为consumer也可以作为home，这样既能减少整个CAT层级结构，也可以增加整个系统稳定性。
