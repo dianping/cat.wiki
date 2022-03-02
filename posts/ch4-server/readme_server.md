@@ -143,9 +143,8 @@ CAT主要由以下组件组成：
 
 - 源码构建
 
-    1. 在cat的源码目录，执行`mvn clean install -DskipTests`
-    2. 如果发现cat的war打包不通过，CAT所需要依赖jar都部署在 http://unidal.org/nexus/
-    3. 可以配置这个公有云的仓库地址到本地Maven配置（一般为~/.m2/settings.xml)，理论上不需要配置即可，可以参考cat的pom.xml配置：   
+    1. 在CAT的源码目录，执行`mvn clean install -DskipTests`
+    2. CAT所需要依赖jar都部署在 http://unidal.org/nexus/，可以配置这个公有云的仓库地址到本地Maven配置（一般为~/.m2/settings.xml)，可以参考cat的pom.xml配置：   
     
     ```xml
     <repositories>
@@ -153,7 +152,7 @@ CAT主要由以下组件组成：
          <id>central</id>
          <name>Maven2 Central Repository</name>
          <layout>default</layout>
-         <url>http://repo1.maven.org/maven2</url>
+         <url>https://repo1.maven.org/maven2</url>
       </repository>
       <repository>
          <id>unidal.releases</id>
