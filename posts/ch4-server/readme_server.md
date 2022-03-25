@@ -163,9 +163,7 @@ CAT主要由以下组件组成：
 
 - 官方下载
 
-    1. 如果自行打包仍然问题，请使用下面链接进行下载：  
-    
-        http://unidal.org/nexus/service/local/repositories/releases/content/com/dianping/cat/cat-home/3.0.0/cat-home-3.0.0.war 
+    1. 如果自行打包仍然问题，可以进入Releases页面直接下载：https://github.com/dianping/cat/releases
     
     2. 官方的cat的master版本，`重命名为cat.war进行部署，注意此war是用jdk8，服务端请使用jdk8版本`
     
