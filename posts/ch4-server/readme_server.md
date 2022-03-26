@@ -142,9 +142,9 @@ CAT主要由以下组件组成：
 #### **步骤6：** war打包
 
 - 源码构建
-
     1. 在CAT的源码目录，执行`mvn clean install -DskipTests`
-    2. 一些老代码所需要依赖jar都部署在 http://unidal.org/nexus/ ，可以配置这个公有云的仓库地址到本地Maven配置（一般为~/.m2/settings.xml)，可以参考cat的pom.xml配置：   
+    2. 打包**推荐至少从v3.0.1版本开始**，该版本开始所有的依赖可以直接从Maven中央仓库获取，**无需修改maven配置文件**
+    3. 如果必须使用低版本的代码，一些老代码所需要依赖jar都部署在 http://unidal.org/nexus/ ，可以配置这个公有云的仓库地址到本地Maven配置（一般为~/.m2/settings.xml)，可以参考cat的pom.xml配置：   
     
     ```xml
     <repositories>
