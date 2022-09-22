@@ -163,9 +163,9 @@ CAT主要由以下组件组成：
 
 - 官方下载
 
-    1. 如果自行打包仍然问题，可以进入Releases页面直接下载：https://github.com/dianping/cat/releases
+    1. 如果自行打包仍然问题，可以进入Releases页面直接下载：https://github.com/dianping/cat/releases   [建议使用v3.1.0版本]
     
-    2. 官方的cat的master版本，`重命名为cat.war进行部署，注意此war是用jdk8，服务端请使用jdk8版本`
+    2. 官方的cat的master版本，`重命名为cat.war进行部署，注意此war是用jdk8，服务端请使用jdk8版本`【建议使用tag 3.1.0】
     
 #### **步骤7：** war部署
 
