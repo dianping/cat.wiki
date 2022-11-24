@@ -53,6 +53,12 @@ CAT主要由以下组件组成：
                    redirectPort="8443" />  <!-- 增加  URIEncoding="utf-8"  -->  
     ```
 
+- 如果遇到An invalid character [44] was present in the Cookie value的问题，请参考 https://www.lichenliang.top/tomcat-8-invalid-character-cookie-value.html
+    修改配置文件 context.xml ，指定 CookieProcessor 为 org.apache.tomcat.util.http.LegacyCookieProcessor，具体配置如下：
+ ```
+ <Context>
+    <CookieProcessor className="org.apache.tomcat.util.http.LegacyCookieProcessor" />
+</Context> ```
 
 #### **步骤2：** 程序对于/data/目录具体读写权限（重要）
 
