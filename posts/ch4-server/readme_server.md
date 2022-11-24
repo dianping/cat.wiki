@@ -58,7 +58,9 @@ CAT主要由以下组件组成：
  ```
  <Context>
     <CookieProcessor className="org.apache.tomcat.util.http.LegacyCookieProcessor" />
-</Context> ```
+</Context> 
+```
+
 
 #### **步骤2：** 程序对于/data/目录具体读写权限（重要）
 
