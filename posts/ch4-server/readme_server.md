@@ -247,7 +247,7 @@ CAT主要由以下组件组成：
              <property name="job-machine" value="false"/>
              <property name="send-machine" value="false"/>
              <property name="alarm-machine" value="false"/>
-             <property name="hdfs-machine" value="false"/>
+             <property name="hdfs-enable" value="false"/>
              <property name="remote-servers" value="10.1.1.1:8080,10.1.1.2:8080,10.1.1.3:8080"/>
           </properties>
           <storage  local-base-dir="/data/appdatas/cat/bucket/" max-hdfs-storage-time="15" local-report-storage-time="7" local-logivew-storage-time="7">
